@@ -59,10 +59,10 @@ void BenchServo::disarm() {
 
 Result BenchServo::set_target(float deg, uint32_t now_ms) {
   if (mode_ != BenchMode::kArmed) return mode_ == BenchMode::kFault ? Result::kFaultLatched : Result::kNotArmed;
+  last_cmd_ms_ = now_ms;
   if (!finitef(deg)) return Result::kOk;  // a non-number moves nothing, but still counts as the Linux side talking
   uint16_t flags = 0;  // the bench reports no safety flags
   target_deg_ = clamp_joint(cfg_.joints[joint_], deg, &flags);
-  last_cmd_ms_ = now_ms;
   return Result::kOk;
 }
 
@@ -96,7 +96,9 @@ void BenchServo::tick(uint32_t now_ms, bool robot_armed) {
 
   uint16_t flags = 0;
   setpoint_deg_ = rate_limit(j, setpoint_deg_, target_deg_, dt, &flags);
-  const int16_t goal = deg_to_step(cfg_, joint_, setpoint_deg_);
+  // The setpoint, not its clamp: armed outside its limits the servo comes in at the speed limit (set_target clamps
+  // every target, so the setpoint only ever moves toward the limits).
+  const int16_t goal = setpoint_to_step(cfg_, joint_, setpoint_deg_);
   // One unanswered goal write is not a fault: on a real bus a reply is lost now and then (about one in a thousand
   // here, 2026-11-19), and the next tick writes the goal again. A write the bus's gate refused is: something else
   // closed it. So is a run of failures as long as the one that makes a servo "not answering".
@@ -117,6 +119,77 @@ BenchState BenchServo::state() const {
   s.reading = reading_;
   s.setpoint_deg = setpoint_deg_;
   return s;
+}
+
+#define DUCK_BENCH_SLOT {cfg, bus, enabled}
+BenchSet::BenchSet(const RobotConfig& cfg, ScsBus& bus, bool enabled)
+    : slot_{DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT,
+            DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT,
+            DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT, DUCK_BENCH_SLOT} {
+  static_assert(kNumJoints == 15, "one DUCK_BENCH_SLOT per joint");
+}
+#undef DUCK_BENCH_SLOT
+
+Result BenchSet::arm(uint32_t key, uint32_t mask, uint32_t now_ms) {
+  if (!idle()) return armed() ? Result::kAlreadyArmed : Result::kFaultLatched;
+  if (mask == 0 || (mask >> kNumJoints) != 0) return Result::kNotCalibrated;  // no joint, or one the table has not
+  for (int j = 0; j < kNumJoints; ++j) {
+    if (!(mask & (1u << j))) continue;
+    const Result r = slot_[j].arm(key, j, now_ms);
+    if (r != Result::kOk) {
+      disarm();
+      return r;
+    }
+  }
+  return Result::kOk;
+}
+
+void BenchSet::disarm() {
+  for (BenchServo& s : slot_) s.disarm();
+}
+
+Result BenchSet::set_targets(const float* deg, uint32_t now_ms) {
+  Result worst = Result::kOk;
+  for (int j = 0; j < kNumJoints; ++j) {
+    if (slot_[j].idle()) continue;
+    const Result r = slot_[j].set_target(deg[j], now_ms);
+    if (r != Result::kOk) worst = r;
+  }
+  return worst;
+}
+
+void BenchSet::tick(uint32_t now_ms, bool bus_in_use) {
+  int armed_now = 0;
+  for (const BenchServo& s : slot_) armed_now += s.armed() ? 1 : 0;
+  for (BenchServo& s : slot_) s.tick(now_ms, bus_in_use || armed_now > (s.armed() ? 1 : 0));
+}
+
+bool BenchSet::armed() const {
+  for (const BenchServo& s : slot_) {
+    if (s.armed()) return true;
+  }
+  return false;
+}
+
+bool BenchSet::idle() const {
+  for (const BenchServo& s : slot_) {
+    if (!s.idle()) return false;
+  }
+  return true;
+}
+
+BenchState BenchSet::shown() const {
+  BenchState best = slot_[0].state();
+  int rank = -1;
+  for (const BenchServo& s : slot_) {
+    const BenchState b = s.state();
+    const int r = b.mode == BenchMode::kFault ? (b.fault != Fault::kBusWrite ? 3 : 2) : b.mode == BenchMode::kArmed ? 1 : 0;
+    if (r > rank) {
+      rank = r;
+      best = b;
+    }
+  }
+  return best;
 }
 
 }  // namespace duck

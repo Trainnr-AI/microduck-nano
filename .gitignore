@@ -17,4 +17,4 @@ benchmarks/**/_work/
 *.pt
 
 # The tiny test policy is a fixture, not a model download
-!runtime/tests/data/*.onnx
+!runtime/tests/data/**/*.onnx

@@ -247,10 +247,12 @@ ReadResult rpc_read(int32_t id, int32_t addr, int32_t n) {
 }
 
 // For adapters that echo transmitted bytes (bench checklist).
+// Refused while a control loop owns the bus, like the other raw bus tools: with the wrong setting every read
+// fails, and an armed robot would drop on the "no answer" fault. Returns the setting in force.
 bool rpc_set_echo(bool on) {
   note_call();
-  g_bus.set_tx_echo(on);
-  return on;
+  if (!rpc::bus_owned()) g_bus.set_tx_echo(on);
+  return g_bus.tx_echo();
 }
 
 // --------------------------------------------- the LED matrix
@@ -276,14 +278,13 @@ int32_t rpc_heartbeat() {
 int32_t rpc_arm(uint32_t key) {
   note_command();
   // A bench servo has torque, or a bench fault is latched: clear it with duck_disarm first.
-  if (!g_bench.idle() || !g_bench2.idle()) return code(duck::Result::kBusy);
+  if (!bench_idle()) return code(duck::Result::kBusy);
   return code(g_ctl.arm(key, millis(), g_imu));
 }
 
 int32_t rpc_disarm() {
   note_command();
-  g_bench.disarm();
-  g_bench2.disarm();
+  bench_disarm();
   g_ctl.disarm();
   return 0;
 }
