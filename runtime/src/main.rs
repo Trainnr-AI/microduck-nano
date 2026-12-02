@@ -58,7 +58,7 @@ usage:
       look straight ahead of the body. Not tried on a robot: none walks yet.
       With --record, every tick's measured joints, sent targets and IMU go into an MCAP file (ROS 2 messages) that
       trainnr's ingest_recording reads.
-  duckd bench-set --joints NAME,NAME,... --supervised [--excite steps] [--period S] [--amplitude 10] [--seconds 10]
+  duckd bench-set --joints NAME,NAME,... --supervised [--excite steps|zero [--to NAME=DEG,...] [--group N]] [--hold NAME,...] [--period S] [--amplitude 10] [--seconds 10]
                   [--hz 25] [--record FILE.mcap] [--socket PATH]
       MOVES SEVERAL SERVOS TOGETHER, each a little around where it is (+- amplitude degrees: a sine every
       --period seconds, 2 if not given, faded in and out). Needs what `duckd bench` needs, for every joint named.
@@ -67,7 +67,13 @@ usage:
       read: how the supply holds with several servos working.
       With --excite steps they all jump from one end to the other at the same instant (there and back every
       --period seconds, 1 if not given): the most the set can ask of the supply at once without a load on it.
-      With --amplitude 0 they hold still, for loading them by hand.
+      With --excite zero they are all held where they are, and each goes to its joint's zero over --period
+      seconds (4 if not given), eased at both ends, and holds there until --seconds is up; then they are all
+      switched off, and whatever they were holding up comes down. A hand under the robot before the time runs out.
+      --to NAME=DEG,... sends the joints it names to those angles instead of zero. --group N moves N at a time,
+      in the order --joints names them, one group every --period seconds: less asked of the supply at once.
+      --hold NAME,... (with a sine or steps) keeps the joints it names still where they start, armed, while the
+      others swing: the head's yaw only turns with its roll level, so the roll is held.
   duckd listen --device DEVICE [--seconds 10]
       Listen to a microphone and print what is heard: the level and the room's noise twice a second, and each
       group of claps. DEVICE is an ALSA capture device as `arecord -L` names it (for example plughw:1,0). Needs
@@ -96,6 +102,10 @@ usage:
       limits and speed limit and switches it off on any fault, or when duckd stops talking. --record writes the
       targets asked for, the goals the firmware wrote after its clamp and speed limit, and the servo's reads
       (position and its own speed report) stamped when it was read; at the default 100 Hz, every read.
+  duckd centre --joint NAME --supervised [--socket PATH]
+      MOVES ONE SERVO to the middle of its travel (the joint's zero in robot.json) and switches it off: what a servo
+      needs before a horn or a printed part goes on its spline. Needs what `duckd bench` needs. The firmware's speed
+      limit sets how fast it goes; it prints where the servo stopped.
 ";
 
 type Res<T = ()> = Result<T, Box<dyn Error>>;
@@ -112,6 +122,7 @@ enum Command {
     Run,
     Bench,
     BenchSet,
+    Centre,
     Listen,
     See,
     Pet,
@@ -132,6 +143,12 @@ struct Args {
     excite: (&'static str, Excitation),
     /// `bench-set --excite steps`: seconds for one whole there-and-back.
     period_s: Option<f64>,
+    /// `bench-set --excite zero --to`: where each named joint goes instead of its zero, `NAME=DEG,...`.
+    to: Option<String>,
+    /// `bench-set --excite zero --group`: how many servos move at a time.
+    group: Option<usize>,
+    /// `bench-set --hold`: joints of the set held still where they start while the others swing.
+    hold: Option<String>,
     amplitude_deg: f64,
     supervised: bool,
     /// `duckd say`'s text.
@@ -165,13 +182,14 @@ fn parse(mut argv: impl Iterator<Item = String>) -> Result<Args, String> {
         "run" => Command::Run,
         "bench" => Command::Bench,
         "bench-set" => Command::BenchSet,
+        "centre" | "center" => Command::Centre,
         "listen" => Command::Listen,
         "see" => Command::See,
         "pet" => Command::Pet,
         other => return Err(format!("unknown command {other}")),
     };
     let mut args = Args { command, socket: ROUTER_SOCKET.into(), robot: None, hz: None, seconds: 10.0, count: 200,
-        exchange: Exchange::State, policy: None, record: None, joint: None, excite: CHIRP, period_s: None,
+        exchange: Exchange::State, policy: None, record: None, joint: None, excite: CHIRP, period_s: None, to: None, group: None, hold: None,
         amplitude_deg: 10.0, supervised: false, text: None, walk: None, microphone: None, camera: see::AUTO.into(),
         colour: None, chase: None, ball_mm: None, fov_deg: 60.0, at_mm: None };
     while let Some(flag) = argv.next() {
@@ -225,10 +243,15 @@ fn parse(mut argv: impl Iterator<Item = String>) -> Result<Args, String> {
                 args.excite = match value.as_str() {
                     "chirp" => CHIRP,
                     "steps" => ("steps", Excitation::Steps { period_s: 2.0 }),
-                    _ => return Err("--excite must be chirp or steps".into()),
+                    // bench-set only: the excitation beside the name is never run.
+                    "zero" => ("zero", Excitation::Steps { period_s: 2.0 }),
+                    _ => return Err("--excite must be chirp, steps or (bench-set) zero".into()),
                 }
             }
             "--period" => args.period_s = Some(number(&flag, value)?),
+            "--to" => args.to = Some(value),
+            "--group" => args.group = Some(number(&flag, value)?),
+            "--hold" => args.hold = Some(value),
             other => return Err(format!("unknown option {other}")),
         }
     }
@@ -266,6 +289,7 @@ fn main() -> ExitCode {
         Command::Run => with_bridge(&args, |b| run(&args, b)),
         Command::Bench => with_bridge(&args, |b| bench_command(&args, b)),
         Command::BenchSet => with_bridge(&args, |b| bench_set_command(&args, b)),
+        Command::Centre => with_bridge(&args, |b| centre_command(&args, b)),
         Command::Listen => listen(&args),
         Command::See => see_command(&args),
         Command::Pet => with_bridge(&args, |b| pet_command(&args, b)),
@@ -752,13 +776,63 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
         .as_deref()
         .ok_or("bench-set needs --joints NAME,NAME,...")?;
     let mut mask = 0u32;
-    for name in wanted.split(',').map(str::trim) {
-        let joint = JOINT_NAMES
+    // In the order named: with --group that is the order they move in.
+    let mut order = Vec::new();
+    let find = |name: &str| {
+        JOINT_NAMES
             .iter()
             .position(|n| *n == name)
-            .ok_or_else(|| format!("no joint `{name}`; the joints are {JOINT_NAMES:?}"))?;
+            .ok_or_else(|| format!("no joint `{name}`; the joints are {JOINT_NAMES:?}"))
+    };
+    for name in wanted.split(',').map(str::trim) {
+        let joint = find(name)?;
+        if mask & (1 << joint) == 0 {
+            order.push(joint);
+        }
         mask |= 1 << joint;
     }
+    let to_zero = args.excite.0 == "zero";
+    if !to_zero && (args.to.is_some() || args.group.is_some()) {
+        return Err("--to and --group go with --excite zero".into());
+    }
+    // Where each joint ends, radians: its zero unless --to names another angle.
+    let mut goal = vec![0.0f64; JOINT_NAMES.len()];
+    for pair in args.to.iter().flat_map(|to| to.split(',')).map(str::trim) {
+        let (name, deg) = pair
+            .split_once('=')
+            .ok_or_else(|| format!("--to takes NAME=DEGREES,...; `{pair}` has no ="))?;
+        let joint = find(name.trim())?;
+        if mask & (1 << joint) == 0 {
+            return Err(format!("--to names `{name}`, which is not in --joints").into());
+        }
+        let deg: f64 = deg
+            .trim()
+            .parse()
+            .map_err(|_| format!("--to: `{deg}` is not a number of degrees"))?;
+        if !(deg.is_finite() && deg.abs() <= 180.0) {
+            return Err(format!("--to: {deg} degrees for `{name}` is out of range").into());
+        }
+        if let Some(g) = goal.get_mut(joint) {
+            *g = deg.to_radians();
+        }
+    }
+    // Joints held still while the rest swing (a sine or steps): one joint can need another kept in place, like the
+    // head's yaw, which only turns with its roll level.
+    let mut still = 0u32;
+    for name in args.hold.iter().flat_map(|h| h.split(',')).map(str::trim) {
+        let joint = find(name)?;
+        if mask & (1 << joint) == 0 {
+            return Err(format!("--hold names `{name}`, which is not in --joints").into());
+        }
+        still |= 1 << joint;
+    }
+    if to_zero && still != 0 {
+        return Err("--hold goes with a sine or steps; with --excite zero name each joint's angle in --to".into());
+    }
+    let group = args.group.unwrap_or(order.len()).max(1);
+    // Which group a joint moves in: the first --group joints named, then the next, and so on.
+    let turn = |j: usize| order.iter().position(|o| *o == j).map_or(0, |at| at / group);
+    let turns = order.len().div_ceil(group);
     if !args.supervised {
         return Err("bench-set moves servos. Run it only with every one of them free to turn and someone watching \
                     with the power at hand, and say so with --supervised"
@@ -778,9 +852,18 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
     // Steps: every servo jumps between the two ends at the same instant, which is the most the set can ask of the
     // supply at once (the firmware still holds each to its speed limit). Otherwise a slow sine.
     let steps = args.excite.0 == "steps";
-    let cycle_s = args.period_s.unwrap_or(if steps { 1.0 } else { 2.0 });
+    // Zero: every servo is held where it is, goes to its goal when its group's turn comes, and stays there until
+    // the time is up.
+    let cycle_s = args.period_s.unwrap_or(if steps { 1.0 } else if to_zero { 4.0 } else { 2.0 });
     if cycle_s.is_nan() || cycle_s <= 0.0 {
         return Err("--period must be more than zero".into());
+    }
+    if to_zero && args.seconds < cycle_s * turns as f64 {
+        return Err(format!(
+            "{turns} group(s) of {cycle_s} s each need --seconds of at least {}",
+            cycle_s * turns as f64
+        )
+        .into());
     }
     struct Seen {
         ticks: u32,
@@ -803,13 +886,22 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
             .enumerate()
             .map(|(j, s)| s.position.filter(|_| in_set(j)))
             .collect();
-        println!(
-            "{} servos armed; each +- {} deg around where it is, {} every {cycle_s} s, for {} s at {hz} Hz",
-            first.armed(),
-            args.amplitude_deg,
-            if steps { "all stepping together" } else { "a sine" },
-            args.seconds
-        );
+        if to_zero {
+            println!(
+                "{} servos armed and held; {group} at a time to {}, {cycle_s} s a group, then held until {} s, at {hz} Hz",
+                first.armed(),
+                if args.to.is_some() { "the angles asked for" } else { "their zeros" },
+                args.seconds
+            );
+        } else {
+            println!(
+                "{} servos armed; each +- {} deg around where it is, {} every {cycle_s} s, for {} s at {hz} Hz",
+                first.armed(),
+                args.amplitude_deg,
+                if steps { "all stepping together" } else { "a sine" },
+                args.seconds
+            );
+        }
         let mut seen = Seen {
             ticks: 0,
             lost: 0,
@@ -839,7 +931,28 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
             } else {
                 amplitude * fade * wave
             };
-            let targets: Vec<Option<f64>> = start.iter().map(|s| s.map(|s| s + swing)).collect();
+            // The way to the goal eased at both ends: how much of the way is left, 1 until the joint's group has its
+            // turn and 0 once it is there.
+            let left = |j: usize| {
+                let x = (t / cycle_s - turn(j) as f64).clamp(0.0, 1.0);
+                1.0 - x * x * (3.0 - 2.0 * x)
+            };
+            let targets: Vec<Option<f64>> = start
+                .iter()
+                .enumerate()
+                .zip(&goal)
+                .map(|((j, s), goal)| {
+                    s.map(|s| {
+                        if to_zero {
+                            goal + (s - goal) * left(j)
+                        } else if still & (1 << j) != 0 {
+                            s
+                        } else {
+                            s + swing
+                        }
+                    })
+                })
+                .collect();
             match firmware::benchset_step(bridge, &targets) {
                 Ok(set) => {
                     lost_in_a_row = 0;
@@ -936,6 +1049,55 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
     Ok(())
 }
 
+/// `duckd centre`: one servo taken to its zero and switched off, for fitting a horn.
+fn centre_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
+    let name = args.joint.as_deref().ok_or("centre needs --joint NAME")?;
+    let joint = JOINT_NAMES.iter().position(|n| *n == name).ok_or_else(|| format!("no joint `{name}`; the joints are {JOINT_NAMES:?}"))?;
+    if !args.supervised {
+        return Err("centre moves a servo. Run it only with the servo free to turn and someone watching with the power \
+                    at hand, and say so with --supervised"
+            .into());
+    }
+    if !firmware::info(bridge)?.bench_build {
+        return Err("the firmware is not a bench build (DUCK_ENABLE_MOTION 1 and DUCK_BENCH_MOTION 1)".into());
+    }
+    stop_on_signal(false)?;
+    // Near enough to fit a horn: the spline's teeth are far coarser than this.
+    const NEAR_DEG: f64 = 1.0;
+    let (period, settle, patience) = (Duration::from_millis(20), Duration::from_millis(500), Duration::from_secs(15));
+    // From the arm request on, every way out goes through the disarm below.
+    let outcome = (|| -> Res<Option<f64>> {
+        firmware::bench_arm(bridge, joint)?.map_err(|why| format!("the firmware refused to arm `{name}`: {why}"))?;
+        println!("`{name}` armed at {:.1} deg; going to 0", firmware::bench_step(bridge, None)?.setpoint.to_degrees());
+        let (begin, mut ticker) = (Instant::now(), control::Ticker::new(period));
+        let (mut near_since, mut last): (Option<Instant>, Option<f64>) = (None, None);
+        while begin.elapsed() < patience && !STOP.load(Ordering::Relaxed) {
+            let bench = firmware::bench_step(bridge, Some(0.0))?;
+            if !bench.armed() {
+                return Err(format!("the firmware switched `{name}` off: {} {}", bench.mode, bench.fault).into());
+            }
+            if let Some(r) = bench.reading {
+                let at = r.position.to_degrees();
+                last = Some(at);
+                near_since = if at.abs() <= NEAR_DEG { near_since.or_else(|| Some(Instant::now())) } else { None };
+            }
+            if near_since.is_some_and(|since| since.elapsed() >= settle) {
+                break;
+            }
+            ticker.wait();
+        }
+        Ok(last.filter(|_| near_since.is_some()))
+    })();
+    let disarmed = firmware::bench_disarm(bridge);
+    let reached = outcome?;
+    disarmed?;
+    match reached {
+        Some(at) => println!("`{name}` is at {at:.1} deg and switched off: fit the horn without turning the spline"),
+        None => return Err(format!("`{name}` did not reach its zero; it is switched off").into()),
+    }
+    Ok(())
+}
+
 fn bench_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
     let name = args.joint.as_deref().ok_or("bench needs --joint NAME")?;
     let joint = JOINT_NAMES.iter().position(|n| *n == name).ok_or_else(|| format!("no joint `{name}`; the joints are {JOINT_NAMES:?}"))?;
@@ -954,6 +1116,9 @@ fn bench_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
     // Ctrl-C ends the run after its tick, and then the servo is switched off; a second Ctrl-C does not skip that.
     stop_on_signal(false)?;
     let hz = args.hz.unwrap_or(100.0);
+    if args.excite.0 == "zero" {
+        return Err("--excite zero is for bench-set; `duckd centre` takes one servo to its zero".into());
+    }
     let (excite, excitation) = args.excite;
     // From the arm request on, every way out goes through the disarm below: even a lost reply may have armed it.
     let outcome = (|| -> Res<bench::BenchRun> {
