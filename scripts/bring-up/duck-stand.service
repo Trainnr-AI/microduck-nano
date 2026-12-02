@@ -1,0 +1,17 @@
+# A user service: copy to ~/.config/systemd/user/, then systemctl --user daemon-reload and
+# systemctl --user enable duck-stand. It runs at boot only if the user lingers (loginctl show-user $USER: Linger=yes)
+# and the robot's app starts at boot (arduino-app-cli properties set default <the app's folder>).
+[Unit]
+Description=Microduck Nano: stand at power-on
+After=default.target
+
+[Service]
+Type=simple
+ExecStart=%h/duck/autostand.sh
+# duckd switches every servo off on SIGTERM before it exits.
+KillSignal=SIGTERM
+TimeoutStopSec=10
+Restart=no
+
+[Install]
+WantedBy=default.target
