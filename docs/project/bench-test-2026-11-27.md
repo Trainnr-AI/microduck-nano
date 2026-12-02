@@ -73,6 +73,9 @@ regulator (about 3 A before it runs hot) and its output wires. Fifteen servos at
 - Wire each leg as two or three short cables from the hub, never one chain.
 - Put a fuse in the battery's positive wire. There is none.
 - No weight-bearing test was tried: the supply fails before any load is on the servos.
+- The camera is left out until the robot stands and walks (the owner's decision, 2026-11-27): neither needs it,
+  and the board stays fed from VIN. `duckd see`, `--chase` and `duckd pet` stay in the runtime. Putting it back
+  means feeding the board through a USB-C hub that passes power, not through VIN.
 
 ## Not explained
 

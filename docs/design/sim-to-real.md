@@ -172,6 +172,35 @@ learnt to. Sound picks the command instead. `duckd run --listen DEVICE` starts w
 and switches to `--command` and back on two claps ([runtime](../../runtime/README.md), "Hearing"). Written and
 tested on made-up sound on 2026-11-23; the robot has no microphone yet, so it has never heard anything.
 
+## 2026-12-02: the robot as built, and a standing policy
+
+The assembled robot differs from the design's model, so trainnr got a second robot, **`microduck-nano-built`**
+(`microduck-nano-built@56514ef4cc8f`), onboarded from `sim/scene_scs0009_built.xml` in the design's working copy (not
+committed there yet), with the same `limits.json` (`export_trainnr_limits.py`):
+
+- the trunk at 315 g with its centre 33 mm behind the hip-yaw axes (the model's v2 trunk: 220.5 g at 12.5 mm). The
+  printed bay v2 with the UBEC pod behind, added up from the design's parts and the parts' listed masses; with the
+  model's other bodies it comes to 763 g, against 765 g on the builder's scale;
+- the v3 neck cradle (side walls), 3 g more on the neck;
+- the bay's outline behind and above the old trunk mesh, two boxes that touch the floor;
+- a keyframe `STAND_BUILT`, a crouch with the centre over the middle of the feet.
+
+The task **`nano-stand-asbuilt`** is `trainnr/legged-walk` with every command range at zero, the neck and head
+pinned. Experiment `nano-stand-asbuilt-1` (1500 iterations), policy `nano-stand-asbuilt-1-model_1499@45eaf93d75e4`,
+evaluation `nano-stand-asbuilt-1-model_1499-cuda-seed1000-n40-pc62337@5b10fb1c8f8c`: it stayed up in 39 of 40
+trials. The verdict reads 12 of 40, because most trials were given a speed command the task does not declare
+([trainnr#157](https://github.com/Trainnr-AI/trainnr/issues/157)). Exported as deployment `nano-stand-asbuilt-1`; the
+MuJoCo gate passed 20 of 20; **the pre-flight refused it**: the policy's targets go up to 8.4 rad past
+`left_hip_yaw`'s range, which simulation hides and the firmware would clamp
+([trainnr#158](https://github.com/Trainnr-AI/trainnr/issues/158)). A task checked again after its robot's new
+revision keeps the old revision in its record ([trainnr#155](https://github.com/Trainnr-AI/trainnr/issues/155)),
+which is why the task has a new name.
+
+Before a policy runs on the robot, besides #158: the IMU's mounting is still to be calibrated (until then the
+firmware reports no trunk orientation and `duckd run` holds still), the policy wants all fifteen servos, which the 5 V
+regulator does not carry, and the firmware's whole-robot mode has not run with real servos. The joint table on the
+board now matches the model, joint by joint ([servo-placement.md](../project/servo-placement.md)).
+
 ## What matches already
 
 The walk trainnr trains (seen on Pollen's microduck, whose joints are named and ordered as ours) observes 51 values:

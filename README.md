@@ -4,15 +4,16 @@ An open build of **Microduck Nano**, a smaller variant of the Microduck walking 
 
 Microduck is a small duck biped by [Pollen Robotics](https://github.com/pollen-robotics/microduck_rl). [XGO-Duck](https://github.com/LuwuDynamics/xgoduck_hardware) by Luwu Dynamics adapts it for Feetech 1910 servos and an Arduino UNO Q. Microduck Nano is XGO-Duck redesigned around 9 g hobby-size bus servos. This repository follows the build from parts to a walking policy on the real robot, using [trainnr](https://github.com/Trainnr-AI/trainnr) for the sim, training and deployment work.
 
-> **Status: design closed for a first build (2026-11-18); parts are being printed and wired, nothing is assembled.**
-> The robot exists as CAD and a simulation model. An
+> **Status: assembled (2026-12-02); it stands, holding a fixed stance, and nothing trained has run on it.**
+> The robot was built from the design closed on 2026-11-18. An
 > [independent review](docs/project/design-review-2026-11-14.md) found problems; the design's answers to them (new limits, a regulator window, no battery protection electronics by the owner's choice) have not been
 > reviewed again, and it is **not yet safe to build for children**. Firmware runs on an Arduino UNO Q with the IMU
-> and holds the closed design's joint limits and leg rules; motion is locked off by default. All fifteen
-> servos have their IDs and have moved together, loose on a bench, a few degrees; the 5 V supply
-> [does not hold them](docs/project/bench-test-2026-11-27.md) under more than that. A first walk has been
-> trained in simulation on a servo model nobody has measured yet: it stays on its feet and does not yet follow the
-> speed it is asked for. No trained policy has run on the robot.
+> and holds the design's joint limits and leg rules; motion is locked off by default. Every joint's zero and
+> direction has been [checked on the robot](docs/project/servo-placement.md), and the ten leg servos hold it standing.
+> The 5 V supply holds it but [cannot lift it](docs/project/servo-placement.md) out of a crouch; a 6 V regulator is
+> on order. A standing policy trained in simulation on a model of the robot as built is refused by trainnr's
+> pre-flight check, and the servo model it trains on has not been measured. The walk trained earlier on the
+> design's model stays on its feet and does not yet follow the speed it is asked for.
 
 ## The robot
 
