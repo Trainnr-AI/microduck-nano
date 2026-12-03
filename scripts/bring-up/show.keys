@@ -1,0 +1,42 @@
+# A short show for duckd bench-set --keys (2026-12-03): fifteen servos, from the robot held in the air.
+# SECONDS JOINT=DEG ...; angles in the trainnr model's sense (left leg positive back/forward as in the model; the right
+# leg mirrored). The head yaw turns only with the roll level (the design's interlock), so the roll is 0 whenever the
+# yaw is off 0.
+#
+# 0-2 s: everything goes to the stance, in the air. Two quacks (2.4-3.6 s): set the robot down on its feet.
+2.0  left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=0
+2.4  beak=15
+2.8  beak=0
+3.2  beak=15
+3.6  beak=0
+# Two squats: knee 8 deg deeper, hip and ankle 4 each so the feet stay flat (-hip + knee - ankle unchanged).
+6.0  left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+7.5  left_hip_pitch=9 left_knee=28 left_ankle=16 right_hip_pitch=-9 right_knee=-28 right_ankle=-16
+9.0  left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+10.5 left_hip_pitch=9 left_knee=28 left_ankle=16 right_hip_pitch=-9 right_knee=-28 right_ankle=-16
+12.0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+# Look left, then right, then ahead.
+13.0 head_yaw=30
+14.0 head_yaw=30
+15.2 head_yaw=-30
+16.2 head_yaw=-30
+17.0 head_yaw=0
+# Nod twice.
+17.6 head_pitch=28
+18.2 head_pitch=8
+18.8 head_pitch=28
+19.4 head_pitch=15
+# Tilt the head, curious, and back (the yaw is at 0).
+20.0 head_roll=8
+21.0 head_roll=8
+21.6 head_roll=0
+# Bob the neck.
+22.2 neck_pitch=-25
+22.8 neck_pitch=-10
+23.4 neck_pitch=-25
+24.0 neck_pitch=-15
+# Quack quack.
+24.3 beak=20
+24.6 beak=0
+24.9 beak=20
+25.2 beak=0

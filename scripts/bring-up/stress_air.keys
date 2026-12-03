@@ -1,0 +1,19 @@
+# Stress test 1 of 2 (2026-12-04, 6 V UBEC): HOLD THE ROBOT IN THE AIR. Every servo at once, as fast as the
+# firmware lets it (180 deg/s): the legs from stretched to deep crouch and back (knee -15..+35 round the stance, hip
+# pitch and ankle half as much), hip roll +-8 and hip yaw +-5 (mirrored), neck and head nodding against each other,
+# head yaw +-60 (roll held at 0), beak open and shut. Shows the supply's dip with all fifteen accelerating together.
+3.0  left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+4.0  left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+4.35 left_hip_yaw=5 left_hip_roll=8 left_hip_pitch=22.5 left_knee=55 left_ankle=29.5 right_hip_yaw=-5 right_hip_roll=-8 right_hip_pitch=-22.5 right_knee=-55 right_ankle=-29.5 neck_pitch=-40 head_pitch=40 head_yaw=60 beak=35
+4.70 left_hip_yaw=-5 left_hip_roll=-8 left_hip_pitch=-2.5 left_knee=5 left_ankle=4.5 right_hip_yaw=5 right_hip_roll=8 right_hip_pitch=2.5 right_knee=-5 right_ankle=-4.5 neck_pitch=0 head_pitch=0 head_yaw=-60 beak=0
+5.05 left_hip_yaw=5 left_hip_roll=8 left_hip_pitch=22.5 left_knee=55 left_ankle=29.5 right_hip_yaw=-5 right_hip_roll=-8 right_hip_pitch=-22.5 right_knee=-55 right_ankle=-29.5 neck_pitch=-40 head_pitch=40 head_yaw=60 beak=35
+5.40 left_hip_yaw=-5 left_hip_roll=-8 left_hip_pitch=-2.5 left_knee=5 left_ankle=4.5 right_hip_yaw=5 right_hip_roll=8 right_hip_pitch=2.5 right_knee=-5 right_ankle=-4.5 neck_pitch=0 head_pitch=0 head_yaw=-60 beak=0
+5.75 left_hip_yaw=5 left_hip_roll=8 left_hip_pitch=22.5 left_knee=55 left_ankle=29.5 right_hip_yaw=-5 right_hip_roll=-8 right_hip_pitch=-22.5 right_knee=-55 right_ankle=-29.5 neck_pitch=-40 head_pitch=40 head_yaw=60 beak=35
+6.10 left_hip_yaw=-5 left_hip_roll=-8 left_hip_pitch=-2.5 left_knee=5 left_ankle=4.5 right_hip_yaw=5 right_hip_roll=8 right_hip_pitch=2.5 right_knee=-5 right_ankle=-4.5 neck_pitch=0 head_pitch=0 head_yaw=-60 beak=0
+6.45 left_hip_yaw=5 left_hip_roll=8 left_hip_pitch=22.5 left_knee=55 left_ankle=29.5 right_hip_yaw=-5 right_hip_roll=-8 right_hip_pitch=-22.5 right_knee=-55 right_ankle=-29.5 neck_pitch=-40 head_pitch=40 head_yaw=60 beak=35
+6.80 left_hip_yaw=-5 left_hip_roll=-8 left_hip_pitch=-2.5 left_knee=5 left_ankle=4.5 right_hip_yaw=5 right_hip_roll=8 right_hip_pitch=2.5 right_knee=-5 right_ankle=-4.5 neck_pitch=0 head_pitch=0 head_yaw=-60 beak=0
+7.15 left_hip_yaw=5 left_hip_roll=8 left_hip_pitch=22.5 left_knee=55 left_ankle=29.5 right_hip_yaw=-5 right_hip_roll=-8 right_hip_pitch=-22.5 right_knee=-55 right_ankle=-29.5 neck_pitch=-40 head_pitch=40 head_yaw=60 beak=35
+7.50 left_hip_yaw=-5 left_hip_roll=-8 left_hip_pitch=-2.5 left_knee=5 left_ankle=4.5 right_hip_yaw=5 right_hip_roll=8 right_hip_pitch=2.5 right_knee=-5 right_ankle=-4.5 neck_pitch=0 head_pitch=0 head_yaw=-60 beak=0
+7.85 left_hip_yaw=5 left_hip_roll=8 left_hip_pitch=22.5 left_knee=55 left_ankle=29.5 right_hip_yaw=-5 right_hip_roll=-8 right_hip_pitch=-22.5 right_knee=-55 right_ankle=-29.5 neck_pitch=-40 head_pitch=40 head_yaw=60 beak=35
+8.20 left_hip_yaw=-5 left_hip_roll=-8 left_hip_pitch=-2.5 left_knee=5 left_ankle=4.5 right_hip_yaw=5 right_hip_roll=8 right_hip_pitch=2.5 right_knee=-5 right_ankle=-4.5 neck_pitch=0 head_pitch=0 head_yaw=-60 beak=0
+8.80 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2

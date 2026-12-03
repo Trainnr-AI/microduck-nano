@@ -1,0 +1,50 @@
+# A tantrum for duckd bench-set --keys (2026-12-03): fifteen servos, the legs held in the stance while the neck, head
+# and beak throw a fit, then calm. Start it with the robot standing in the stance. The head yaw moves only with the
+# roll at 0, and the roll only with the yaw at 0 (the design's interlock). The firmware's 180 deg/s limit sets the pace.
+0.5  left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=0
+# "No, no, no": the head shakes, the beak snaps.
+0.8  head_yaw=25 beak=20
+1.0  beak=0
+1.1  head_yaw=-25
+1.2  beak=20
+1.4  head_yaw=25 beak=0
+1.6  beak=20
+1.7  head_yaw=-25
+1.8  beak=0
+2.0  head_yaw=25 beak=20
+2.2  beak=0
+2.3  head_yaw=-25
+2.6  head_yaw=0
+# Stamping with the neck, the head bobbing against it.
+3.0  neck_pitch=-28 head_pitch=28
+3.3  neck_pitch=-8 head_pitch=8
+3.6  neck_pitch=-28 head_pitch=28
+3.9  neck_pitch=-8 head_pitch=8
+4.2  neck_pitch=-15 head_pitch=15
+# Shaking ear to ear (the yaw is at 0).
+4.6  head_roll=8
+4.9  head_roll=-8
+5.2  head_roll=8
+5.5  head_roll=-8
+5.8  head_roll=0
+# Squawking.
+6.0  beak=22
+6.2  beak=0
+6.4  beak=22
+6.6  beak=0
+6.8  beak=22
+7.0  beak=0
+7.2  beak=22
+7.4  beak=0
+# One more, bigger head shake.
+7.7  head_yaw=30
+8.0  head_yaw=-30
+8.3  head_yaw=30
+8.6  head_yaw=-30
+8.9  head_yaw=30
+9.2  head_yaw=-30
+9.6  head_yaw=0
+# A huff: neck down, head down, then calm.
+10.2 neck_pitch=-30 head_pitch=30
+11.5 neck_pitch=-30 head_pitch=30
+12.5 neck_pitch=-15 head_pitch=15

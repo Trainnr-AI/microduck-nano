@@ -17,9 +17,19 @@ on a fault, an under-voltage (4.05 V on the test board) or `duckd` stopping.
 | `stand_all.sh [SECONDS]` | The same with the neck and head held as well: twelve servos |
 | `autostand.sh` | Stand at power-on: waits for the servos, flaps the beak as the cue to lift the robot, moves the legs in the air, holds |
 | `duck-stand.service` | The user service that runs `autostand.sh` at boot (its own header says how to install it) |
+| `duckd bench-set --keys FILE` files (`*.keys`) | Animations: lines of `SECONDS NAME=DEG ...`, eased from key to key; `#` starts a comment. Run with all fifteen joints in `--joints` and `--seconds` a little past the last key |
+| `exercise.keys` | Every joint in turn from the desk: squats, hip roll and yaw, nods, head up and down, left and right, ear to ear, beak |
+| `show.keys`, `make_show.py` | A short show from the air (two quacks: set it down), and the generator of a longer one |
+| `tantrum.keys` | The legs hold the stance while the neck, head and beak throw a fit |
+| `dance.keys` | All fifteen in sync at 120 bpm: bounce, twist, rock, finale, bow. Big fast neck swings and deep fast bounces toppled earlier versions (its header) |
+| `stress_air.keys`, `stress_desk.keys` | Everything at the firmware's speed limit, held in the air; squats at full speed on the desk |
+| `smoothwalk.keys` | The best walk so far by a fixed sequence: every leg joint on one continuous rhythm, keyed every tick; sin^2 lift, 24 steps |
+| `step.keys`, `walk.keys`, `fastwalk.keys`, `strongwalk.keys` | Earlier walking tries, kept as the record of what did not work (servo-placement.md, 2026-12-04) |
+| `rock_check.keys`, `lean_check.keys`, `jump.keys` | Checks: which way the hip rolls rock the robot and the hip pitch leans it; a jump (it does not leave the desk) |
 
 They expect `duckd`, the board's `robot.json` (for `dircheck.py`) and themselves in one folder (`~/duck` on the
 test board), and `firmware/tools/router_call.py` at `~/router_call.py` (or `ROUTER_CALL` set to it).
 
-On the 5 V regulator the legs can hold the robot but not lift it out of its slump, which is why `autostand.sh`
-asks to be lifted; with the 6 V UBEC that step should go.
+On the 5 V regulator the legs could hold the robot but not lift it out of its slump, which is why `autostand.sh`
+asks to be lifted. Since 2026-12-04 the servos run from the 6 V UBEC and stand up from the desk; the lift step is
+still in `autostand.sh`. Fixed sequences read no sensor: nothing in them catches a fall.

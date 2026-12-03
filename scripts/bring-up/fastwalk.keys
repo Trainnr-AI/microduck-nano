@@ -1,0 +1,58 @@
+# A fast walk, open loop (2026-12-04, 6 V UBEC): two steps a second, so the sideways rocking swings the weight
+# off a foot for a moment (the slow versions could not lift one). Not balanced by anything. ON THE DESK, hands
+# close on both sides. Rock 8 deg (both hip rolls; negative over the left foot), the lifted leg 4 deg further
+# out, knee +16, half stride 8 deg of hip pitch. The first four steps grow from a third to full size; sixteen
+# steps, then the stance.
+3.0  left_hip_roll=0 right_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 left_hip_yaw=0 right_hip_yaw=0 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+4.0  left_hip_roll=0 right_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+4.15  left_hip_roll=-2.66667 right_hip_roll=-2.66667 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+4.35  left_hip_roll=-2.66667 right_hip_roll=-4 left_hip_pitch=7.66667 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-25.3333 right_ankle=-14.6667
+4.50  left_hip_roll=-2.66667 right_hip_roll=-2.66667 left_hip_pitch=7.66667 left_knee=20 left_ankle=12 right_hip_pitch=-2.33333 right_knee=-20 right_ankle=-12
+4.65  left_hip_roll=4 right_hip_roll=4 left_hip_pitch=7.66667 left_knee=20 left_ankle=12 right_hip_pitch=-2.33333 right_knee=-20 right_ankle=-12
+4.85  left_hip_roll=6 right_hip_roll=4 left_hip_pitch=5 left_knee=28 left_ankle=16 right_hip_pitch=-9 right_knee=-20 right_ankle=-12
+5.00  left_hip_roll=4 right_hip_roll=4 left_hip_pitch=1 left_knee=20 left_ankle=12 right_hip_pitch=-9 right_knee=-20 right_ankle=-12
+5.15  left_hip_roll=-5.33333 right_hip_roll=-5.33333 left_hip_pitch=1 left_knee=20 left_ankle=12 right_hip_pitch=-9 right_knee=-20 right_ankle=-12
+5.35  left_hip_roll=-5.33333 right_hip_roll=-8 left_hip_pitch=10.3333 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-30.6667 right_ankle=-17.3333
+5.50  left_hip_roll=-5.33333 right_hip_roll=-5.33333 left_hip_pitch=10.3333 left_knee=20 left_ankle=12 right_hip_pitch=0.333333 right_knee=-20 right_ankle=-12
+5.65  left_hip_roll=6.66667 right_hip_roll=6.66667 left_hip_pitch=10.3333 left_knee=20 left_ankle=12 right_hip_pitch=0.333333 right_knee=-20 right_ankle=-12
+5.85  left_hip_roll=10 right_hip_roll=6.66667 left_hip_pitch=5 left_knee=33.3333 left_ankle=18.6667 right_hip_pitch=-11.6667 right_knee=-20 right_ankle=-12
+6.00  left_hip_roll=6.66667 right_hip_roll=6.66667 left_hip_pitch=-1.66667 left_knee=20 left_ankle=12 right_hip_pitch=-11.6667 right_knee=-20 right_ankle=-12
+6.15  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=-1.66667 left_knee=20 left_ankle=12 right_hip_pitch=-11.6667 right_knee=-20 right_ankle=-12
+6.35  left_hip_roll=-8 right_hip_roll=-12 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-36 right_ankle=-20
+6.50  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+6.65  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+6.85  left_hip_roll=12 right_hip_roll=8 left_hip_pitch=5 left_knee=36 left_ankle=20 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+7.00  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+7.15  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+7.35  left_hip_roll=-8 right_hip_roll=-12 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-36 right_ankle=-20
+7.50  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+7.65  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+7.85  left_hip_roll=12 right_hip_roll=8 left_hip_pitch=5 left_knee=36 left_ankle=20 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+8.00  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+8.15  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+8.35  left_hip_roll=-8 right_hip_roll=-12 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-36 right_ankle=-20
+8.50  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+8.65  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+8.85  left_hip_roll=12 right_hip_roll=8 left_hip_pitch=5 left_knee=36 left_ankle=20 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+9.00  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+9.15  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+9.35  left_hip_roll=-8 right_hip_roll=-12 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-36 right_ankle=-20
+9.50  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+9.65  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+9.85  left_hip_roll=12 right_hip_roll=8 left_hip_pitch=5 left_knee=36 left_ankle=20 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+10.00  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+10.15  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+10.35  left_hip_roll=-8 right_hip_roll=-12 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-36 right_ankle=-20
+10.50  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+10.65  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+10.85  left_hip_roll=12 right_hip_roll=8 left_hip_pitch=5 left_knee=36 left_ankle=20 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+11.00  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+11.15  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+11.35  left_hip_roll=-8 right_hip_roll=-12 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-36 right_ankle=-20
+11.50  left_hip_roll=-8 right_hip_roll=-8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+11.65  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_pitch=3 right_knee=-20 right_ankle=-12
+11.85  left_hip_roll=12 right_hip_roll=8 left_hip_pitch=5 left_knee=36 left_ankle=20 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+12.00  left_hip_roll=8 right_hip_roll=8 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+12.40  left_hip_roll=0 right_hip_roll=0 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_pitch=-13 right_knee=-20 right_ankle=-12
+13.00  left_hip_roll=0 right_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+14.00  left_hip_roll=0 right_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12

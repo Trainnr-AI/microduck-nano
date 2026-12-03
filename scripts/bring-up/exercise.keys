@@ -1,0 +1,58 @@
+# Every joint in turn, for duckd bench-set --keys (2026-12-04, on the 6 V UBEC): stands up from the desk, then squats,
+# the hips' roll and yaw (both legs mirrored, so the feet stay under the robot), neck nods with the head kept level,
+# the head looking up and down, left and right, ear to ear, and the beak; back to the stance, held to the end.
+# The head yaw moves only with the roll at 0, and the roll only with the yaw at 0 (the design's interlock).
+# Stand up from wherever it lies, over 3 s.
+3.0  left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+4.0  left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+# Three squats: knee +10, hip pitch and ankle +5 each, so the trunk stays level.
+5.5  left_hip_pitch=10 left_knee=30 left_ankle=17 right_hip_pitch=-10 right_knee=-30 right_ankle=-17
+7.0  left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+8.5  left_hip_pitch=10 left_knee=30 left_ankle=17 right_hip_pitch=-10 right_knee=-30 right_ankle=-17
+10.0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+11.5 left_hip_pitch=10 left_knee=30 left_ankle=17 right_hip_pitch=-10 right_knee=-30 right_ankle=-17
+13.0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+13.2 left_hip_roll=0 right_hip_roll=0
+# Hip roll, both legs mirrored, small.
+14.0 left_hip_roll=4 right_hip_roll=-4
+15.0 left_hip_roll=-4 right_hip_roll=4
+16.0 left_hip_roll=0 right_hip_roll=0
+16.2 left_hip_yaw=0 right_hip_yaw=0
+# Hip yaw, both legs mirrored, small.
+17.0 left_hip_yaw=6 right_hip_yaw=-6
+18.0 left_hip_yaw=-6 right_hip_yaw=6
+19.0 left_hip_yaw=0 right_hip_yaw=0
+19.2 neck_pitch=-15 head_pitch=15
+# Neck nods, the head kept level.
+20.2 neck_pitch=-25 head_pitch=25
+21.4 neck_pitch=-5 head_pitch=5
+22.6 neck_pitch=-25 head_pitch=25
+23.8 neck_pitch=-15 head_pitch=15
+# Head pitch alone: up, down, back.
+25.0 head_pitch=30
+26.2 head_pitch=0
+27.2 head_pitch=15
+27.4 head_yaw=0
+# Head yaw (roll at 0): left, right, centre.
+28.4 head_yaw=40
+29.4 head_yaw=40
+30.8 head_yaw=-40
+31.8 head_yaw=-40
+32.8 head_yaw=0
+33.0 head_roll=0
+# Head roll (yaw at 0): ear to ear.
+33.8 head_roll=8
+34.6 head_roll=8
+35.6 head_roll=-8
+36.4 head_roll=-8
+37.2 head_roll=0
+37.4 beak=2
+# Beak: three quacks.
+37.8 beak=30
+38.2 beak=2
+38.6 beak=30
+39.0 beak=2
+39.4 beak=30
+39.8 beak=2
+# Back in the stance; held until the run's seconds end.
+41.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
