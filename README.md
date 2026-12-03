@@ -4,7 +4,7 @@ An open build of **Microduck Nano**, a smaller variant of the Microduck walking 
 
 Microduck is a small duck biped by [Pollen Robotics](https://github.com/pollen-robotics/microduck_rl). [XGO-Duck](https://github.com/LuwuDynamics/xgoduck_hardware) by Luwu Dynamics adapts it for Feetech 1910 servos and an Arduino UNO Q. Microduck Nano is XGO-Duck redesigned around 9 g hobby-size bus servos. This repository follows the build from parts to a walking policy on the real robot, using [trainnr](https://github.com/Trainnr-AI/trainnr) for the sim, training and deployment work.
 
-> **Status: assembled (2026-12-02); it stands, holding a fixed stance, and nothing trained has run on it.**
+> **Status: assembled (2026-12-02); on a 6 V UBEC (2026-12-04) it stands up from the desk, dances and steps by fixed sequences (not yet a walk); nothing trained has run on it.**
 > The robot was built from the design closed on 2026-11-18. An
 > [independent review](docs/project/design-review-2026-11-14.md) found problems; the design's answers to them (new limits, a regulator window, no battery protection electronics by the owner's choice) have not been
 > reviewed again, and it is **not yet safe to build for children**. Firmware runs on an Arduino UNO Q with the IMU

@@ -40,7 +40,8 @@ how it got there, superseded where the first section says otherwise.
 - It stands: ten leg servos hold knees 20, hip pitch 5, ankles 12 deg (mirrored), the neck and head limp
   (`scripts/bring-up/stand_legs.sh`). Twelve with the neck and head also hold (`stand_all.sh`). On the 5 V
   regulator the legs cannot lift the robot out of its slump, so at power-on the robot is lifted while the beak flaps
-  and the legs take the stance in the air (`autostand.sh`); the 6 V UBEC is to remove that step.
+  and the legs take the stance in the air (`autostand.sh`). Since 2026-12-04 the servos run from the UBEC at 6.0 V
+  and all fifteen stand up from the desk and hold (log below); `autostand.sh` still has the lift step.
 - Open: the 4.4 deg between the hip rolls and the ankles' 1.2 deg in the symmetry check; whether `bench-set` at 50 Hz
   breaks the link (once, below); the head yaw's high load before the roll was levelled may have strained it.
 
@@ -323,4 +324,72 @@ its servo read while the builder held both legs straight. The repository's `robo
   it): the beak flaps for 10 s, the builder lifts the robot, the legs take the stance in the air 2 s after the beak
   stops, the robot is set down and holds (legs within 1 deg of the stance, 4.6 to 4.9 V, loads at most 13.5 %).
   One try before it did not move the legs; its log was lost to a restart.
-
+- 2026-12-02 evening, the power-on stand's hold ended by itself: `duckd: router socket: Resource temporarily
+  unavailable` after holding a while at 25 Hz, the firmware no longer answering until the app was restarted. The
+  same as the 50 Hz head run earlier, so not the rate alone. Open: the link between the two processors stalls during
+  long runs.
+- 2026-12-03, a show (`scripts/bring-up/show.keys`, `bench-set --keys`, new): all fifteen servos, the robot taken to
+  the stance in the air and set down, then two squats (knees 8 deg deeper, feet kept flat), looking left and right
+  with the roll level, two nods, a head tilt, a neck bob and two quacks. Played to the end (40 s), no fault, lowest
+  4.1 V (neck), highest load 46.5 % (left knee in the squats).
+- 2026-12-02 evening, the microcontroller hang again, a third time: the power-on stand held about 3 minutes, then
+  `duckd` got `router socket: Resource temporarily unavailable` and every call timed out until the app was
+  restarted; the router logged nothing at that moment. Each time a run was in progress (a 25 Hz hold twice, a 50 Hz
+  sine once); this time a second `duckd` had just connected to the router (it refused its arguments before calling
+  the firmware). Board software: arduino-router 0.11.0, arduino-app-cli 0.14.1, the zephyr core's
+  Arduino_RouterBridge. Others report Bridge hangs on this board, and arduino-router once ran calls in parallel and
+  answered them out of order (forum, not confirmed as this). Until it is found: one client on the router while a run
+  holds, and a soak test (a long hold with the robot lying down) to reproduce it. The firmware has no watchdog, so a
+  hung microcontroller leaves the servos as they were last told.
+- 2026-12-02 evening, the fall on the face pulled the UNO Q-to-adapter jumpers off: no servo answered, not a byte
+  on the bus, until the builder reseated them; afterwards all fifteen answered.
+- 2026-12-03, a tantrum (`scripts/bring-up/tantrum.keys`): the stand stopped and at once all fifteen servos armed,
+  the legs held in the stance while the head shook (yaw +-25 to +-30), the neck stamped, the head shook ear to ear,
+  the beak snapped and squawked, then a huff; held to 45 s. No fault, lowest 4.2 V, highest load 55.5 % (beak),
+  neck and head pitch about 52 %; the right hip roll pushed to -5.9 deg at 52.5 % by the head's swinging.
+- 2026-12-04, the UBEC in place of the Mini560 (jumper on 6.0 V; battery -> main switch -> UBEC in and the board's
+  VIN; both UBEC output leads into the adapter's screw terminal). At rest all fifteen servos read 5.8 to 6.1 V.
+  From the desk, with nobody lifting it: the ten leg joints together over 3 s, held 120 s: lowest 5.7 V, highest
+  load 28.5 %. Then all fifteen together over 3 s (legs in the stance, neck -15, head pitch 15, yaw and roll 0,
+  beak 2), held 120 s: lowest 5.5 V (neck, right hip pitch), highest load 30.5 % (ankles), every joint within 2 deg
+  of its goal, no fault. On 5 V the same moves stopped at the 4.05 V cut-off.
+- 2026-12-04, every joint in turn on the UBEC (`scripts/bring-up/exercise.keys`, 48 s, all fifteen): handed over
+  from the power-on stand, three squats (knee +10, hip pitch and ankle +5), hip roll +-4 and hip yaw +-6 (mirrored),
+  neck nods with the head level, head pitch 30 / 0, yaw +-40, roll +-8, three quacks. No fault, no missed
+  exchange; lowest 5.4 V (neck), highest load 64.5 % (head pitch). The right hip roll again ended pushed off its
+  goal (-3.5 deg at 43.5 %), as in the tantrum; the right hip pitch -7.3 for -5.
+- 2026-12-04, stepping in place held in the air (`scripts/bring-up/step.keys`: both hip rolls -5 / +5 to rock, one
+  leg drawn up knee +12, hip pitch and ankle +6): 20 s, no fault, lowest 5.5 V, highest load 39 % (left knee).
+  The first try was refused: a fault latched in a bench-set slot since the run before; `duck_bench_disarm` clears it.
+- 2026-12-04, stress tests at the firmware's own limits (180 deg/s, stop at 90 % for 1 s): in the air, all fifteen
+  swinging at full speed together (`stress_air.keys`): lowest 5.1 V (neck), highest load 57 % (neck; knees, head
+  pitch and yaw, beak 51-55 %). On the desk, squats at full speed, three each at knee +10, +20, +30 with hip pitch
+  and ankle half that, 0.35 s down and up, then fast head shakes (`stress_desk.keys`): lowest 5.3 V, highest load
+  69 % (left knee; right knee 61.5 %), no fault.
+- 2026-12-04, a dance on the desk (`scripts/bring-up/dance.keys`, all fifteen keyed every half beat at 120 bpm:
+  bounce, twist, side-to-side rock with hip roll +-4, finale with knee +24 bounces and neck stamps, a bow): played
+  to the end, no fault; lowest 5.1 V (left knee), highest load 79.5 % (head pitch, in the bow or the stamps),
+  knees 75-76.5 %, neck 72 %. The hardest run yet: about 10 % under the 90 % stop.
+- 2026-12-04, the dance's first version toppled in its bow (neck -45 in 0.6 s with the knees bent) and nearly fell
+  in the bounce (neck swinging -25 / -6 every beat): fast, large neck swings move the robot's balance point and
+  kick the body. Second version, the neck kept within -20..-12 and the head pitch alone nodding, the bow shallow
+  (neck -28) and slow (1.2 s): played to the end, no fault, lowest 5.2 V; neck 36 % (was 72), head pitch 58.5 %
+  (was 79.5); the right knee 82.5 % in the finale's knee +24 bounces, the closest any run has come to the 90 % stop.
+- 2026-12-04, the second dance toppled at its end (the finale's last knee +24 bounce, just before the quacks).
+  Third version: finale bounces knee +16, a second's rest, the bow by the neck and head only (neck -24 over 1.2 s):
+  played to the end, no fault, lowest 5.3 V, highest load 72 % (left knee; right knee 58.5 %, neck 28.5 %).
+- 2026-12-04, a jump tried at the end of the dance (crouch to knee +48, then stretched as fast as the firmware allows
+  to knee +5): the stretch pushed the robot forward as well as up (it stands leaning forward over its feet, rear
+  heavy) and it fell on its front; it never left the desk. Not expected to: holding the robot in a deep crouch takes
+  much of the knees' torque, and 180 deg/s of knee gives the body about 0.15 m/s. Taken out of the dance. After the
+  fall the board restarted four times within about four minutes (most likely a power lead shaken loose; not
+  confirmed); after the builder's restart it stayed up, all fifteen servos at 5.8 to 6.1 V.
+- 2026-12-04, walking by a fixed sequence (open loop: positions only, nothing reads the IMU). The rock check showed
+  the sign is right (both hip rolls -9 lean the robot onto its left foot). Slow keyed steps (`walk.keys`; rock 5 to
+  10, knee lift 12 to 18, the lifted leg rolled out 5) never lifted a foot: with no ankle roll the robot only tips
+  onto its feet's edges, and the feet slid a few mm. Fast keyed steps (`fastwalk.keys`, `strongwalk.keys`, two a
+  second) slid or fell, the servos out of step (a few keys a step, each eased into and out of, some joints held at
+  180 deg/s) and the right hip pitch up to 85.5 %. Every joint on one continuous rhythm keyed every tick
+  (`smoothwalk.keys`) moved together: at two steps a second with knee +26 and stride 14 it fell (right hip pitch
+  91.5 %); at 1.4 s for two steps, a sin^2 lift (knee +24, zero speed at lift-off and landing), stride 9 and the
+  rock 0.8 rad ahead, the builder judged it much better: highest load 55.5 %, lowest 5.4 V.
