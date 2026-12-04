@@ -393,3 +393,16 @@ its servo read while the builder held both legs straight. The repository's `robo
   (`smoothwalk.keys`) moved together: at two steps a second with knee +26 and stride 14 it fell (right hip pitch
   91.5 %); at 1.4 s for two steps, a sin^2 lift (knee +24, zero speed at lift-off and landing), stride 9 and the
   rock 0.8 rad ahead, the builder judged it much better: highest load 55.5 %, lowest 5.4 V.
+- 2026-12-04, the microcontroller hang a fourth time, with no second client: after a power-on, the power-on stand
+  armed the legs and 12 s into the hold `duckd` got `router socket: Resource temporarily unavailable`; nothing else
+  had called the router since the boot. The app's restart brought all fifteen back. So the hang does not need two
+  clients at once; a watchdog in the firmware (and `duckd` retrying the socket) are still to do.
+- 2026-12-04, the board resets under load: `walk11.keys` (`make_walk.py --stride 11`) ran about 20 s, to where the
+  steps reach full size, then the router logged a burst of `decoding packet: invalid packet, expected array` and the
+  board's log ends: the Linux side lost power. After the builder's restart it reset twice more while the power-on
+  stand lifted the robot; with the stand stopped it stayed up, and all fifteen servos answered (5.7-6.0 V, 20-25 C).
+  After a power-off the stand held, but `walk16.keys` (the `smoothwalk` settings, 16 steps) reset the board again
+  partway through. The servos have the UBEC's 6 V; the board's VIN is the battery itself, so a sag under the servos'
+  current resets it. Most likely the battery (850 mAh, on for most of the day's tests); not measured, as nothing on
+  the robot reads VIN. Charged before the next walk; if a full pack still resets, look at the VIN and GND jumpers and
+  the splices. A low-battery reading (VIN to an ADC through a divider) is worth adding: the pack has no cut-off.
