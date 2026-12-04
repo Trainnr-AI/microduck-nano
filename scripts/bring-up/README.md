@@ -24,6 +24,9 @@ on a fault, an under-voltage (4.05 V on the test board) or `duckd` stopping.
 | `dance.keys` | All fifteen in sync at 120 bpm: bounce, twist, rock, finale, bow. Big fast neck swings and deep fast bounces toppled earlier versions (its header) |
 | `stress_air.keys`, `stress_desk.keys` | Everything at the firmware's speed limit, held in the air; squats at full speed on the desk |
 | `smoothwalk.keys` | The best walk so far by a fixed sequence: every leg joint on one continuous rhythm, keyed every tick; sin^2 lift, 24 steps |
+| `make_walk.py` | Writes `smoothwalk.keys` and its variants (`--stride`, `--lift`, `--rock`, `--out`, `--lead`, `--cycle`, `--steps`); its defaults reproduce `smoothwalk.keys` |
+| `walk11.keys`, `walk16.keys` | `make_walk.py --stride 11` and `make_walk.py --steps 16`. Both reset the board partway (a low battery most likely: servo-placement.md, 2026-12-04) |
+| `slide.keys` | A sliding shuffle (the unloaded foot skates ahead); written but never run |
 | `step.keys`, `walk.keys`, `fastwalk.keys`, `strongwalk.keys` | Earlier walking tries, kept as the record of what did not work (servo-placement.md, 2026-12-04) |
 | `rock_check.keys`, `lean_check.keys`, `jump.keys` | Checks: which way the hip rolls rock the robot and the hip pitch leans it; a jump (it does not leave the desk) |
 
