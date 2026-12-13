@@ -201,6 +201,22 @@ firmware reports no trunk orientation and `duckd run` holds still), the policy w
 regulator does not carry, and the firmware's whole-robot mode has not run with real servos. The joint table on the
 board now matches the model, joint by joint ([servo-placement.md](../project/servo-placement.md)).
 
+## 2026-12-04: a walk for the robot as built
+
+The task **`nano-walk-asbuilt`** (`legged-walk@64a90c085ad5`) is the walk on `microduck-nano-built@56514ef4cc8f`:
+forward 0.05 to 0.2 m/s only, turn ±0.5 rad/s, from `STAND_BUILT`, the neck and head pinned. Experiment
+`nano-walk-asbuilt-1` (3,000 iterations, 2 h 32 min), evaluation
+`nano-walk-asbuilt-1-model_2999-cuda-seed1000-n40-p445b46@da6b7b0290fb`: up in 40 of 40, tracked 0 of 40, median
+error 1.03 of the command. It stands, as the earlier runs did, for the reason in
+[trainnr#146](https://github.com/Trainnr-AI/trainnr/issues/146) (this run added there). With the action one tick
+late it stays up in 1 of 40. So it is not worth the robot, and #146 still blocks every walk.
+
+The real robot now runs at 6 V (the UBEC), so the model's torque limit went from 0.1883 to 0.2256 N·m (the SCS0009's
+2.3 kg·cm stall at 6 V) in the design's working copy, onboarded as `microduck-nano-built@c86085f94b2f`. A run on it
+(task `nano-walk-asbuilt-6v`, forward 0.1 to 0.3 m/s, 40 ms of action lag in training) was started and stopped
+within minutes: under #146 its result was foreseeable. On the real robot meanwhile, walking by a fixed sequence
+reached stepping but not walking ([servo-placement.md](../project/servo-placement.md), 2026-12-04).
+
 ## What matches already
 
 The walk trainnr trains (seen on Pollen's microduck, whose joints are named and ordered as ours) observes 51 values:

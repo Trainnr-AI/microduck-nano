@@ -1,0 +1,36 @@
+# Stress test 2 of 2 (2026-12-04, 6 V UBEC): ON THE DESK, a hand close behind it. Squats as fast as the
+# firmware lets it, three each at knee +10, +20 and +30 round the stance (hip pitch and ankle half as much), 0.35 s
+# down, 0.35 s up, a short rest between rounds; then four fast head shakes while it stands. Shows the load on the
+# legs carrying the robot. The firmware stops everything on 90 % load for 1 s, 65 C or 4.05 V.
+3.0  left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+4.0  left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+4.35 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=10 left_knee=30 left_ankle=17 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-10 right_knee=-30 right_ankle=-17
+4.70 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+5.05 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=10 left_knee=30 left_ankle=17 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-10 right_knee=-30 right_ankle=-17
+5.40 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+5.75 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=10 left_knee=30 left_ankle=17 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-10 right_knee=-30 right_ankle=-17
+6.10 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+6.90 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+7.25 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=15 left_knee=40 left_ankle=22 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-15 right_knee=-40 right_ankle=-22
+7.60 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+7.95 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=15 left_knee=40 left_ankle=22 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-15 right_knee=-40 right_ankle=-22
+8.30 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+8.65 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=15 left_knee=40 left_ankle=22 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-15 right_knee=-40 right_ankle=-22
+9.00 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+9.80 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+10.15 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=20 left_knee=50 left_ankle=27 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-20 right_knee=-50 right_ankle=-27
+10.50 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+10.85 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=20 left_knee=50 left_ankle=27 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-20 right_knee=-50 right_ankle=-27
+11.20 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+11.55 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=20 left_knee=50 left_ankle=27 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-20 right_knee=-50 right_ankle=-27
+11.90 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+12.70 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 head_yaw=0
+13.00 head_yaw=45
+13.30 head_yaw=-45
+13.60 head_yaw=45
+13.90 head_yaw=-45
+14.20 head_yaw=45
+14.50 head_yaw=-45
+14.80 head_yaw=45
+15.10 head_yaw=-45
+15.40 head_yaw=0

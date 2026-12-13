@@ -1,0 +1,13 @@
+# Which way does the trunk lean for a hip pitch change? (2026-12-04) Stand, then slowly both hips 8 deg in the
+# direction the jump's lean used (left hip pitch 5 -> -3, right mirrored), hold, back; then 8 deg the other way,
+# hold, back. Slow, on the desk, a hand close.
+3.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+4.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+6.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=3 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+8.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=-3 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=3 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+10.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+11.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+13.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-13 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+15.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=13 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-13 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+17.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+18.0 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2

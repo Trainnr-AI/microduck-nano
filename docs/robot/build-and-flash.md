@@ -18,7 +18,26 @@ From Arduino's documentation, relevant to this build:
 - **The USB-C port supplies no power when the board is fed from VIN** (seen on 2026-11-27, on a 3S LiPo): the port
   is already in host mode, but its 5 V output stays off, so a camera plugged into it is not powered and does not
   appear. Arduino's forum calls this unsupported. A camera on a battery-powered robot needs its 5 V from somewhere
-  else (its own regulator, or a powered hub). Not solved here yet.
+  else (its own regulator, or a powered hub).
+- **The camera on battery, as built (2026-12-13):** a short cable from the camera to a USB-C plug breakout (four pads:
+  V+, D-, D+, G) in the board's USB-C port. The camera's data pair goes to D- and D+ (on this cable white and
+  yellow, not white and green: a swapped pair does no harm, it just does not work), its ground to G, and its red
+  5 V wire to the board's **5V pin** (JANALOG pin 5), not to the plug: the plug's V+ pad stays empty, since it is
+  the port's own supply line. On VIN the 5V pin carried enough for the camera: it was found and streamed for
+  minutes with no dropouts. Not measured (no meter); the forum is split on whether that pin has 5 V on VIN at all,
+  so check it on another board before relying on it.
+  - That plug made the port switch itself to **device** mode 0.6 s after the camera was found (it carries no
+    "I'm a device" resistor on CC, or the one for USB-A-to-C cables; the OTG adapter tried before kept the port a
+    host). Forcing host mode brings the camera back: `sudo sh -c 'echo host > /sys/kernel/debug/usb/4e00000.usb/mode'`
+    (root needed). It does not survive a power-off; a boot service for it is still to do. A 5.1 kOhm resistor from
+    the plug's CC to ground would fix it in hardware.
+  - **The picture's field of view depends on its size.** 640 x 480, 800 x 600, 960 x 720, 1024 x 768, 1280 x 960
+    and 1920 x 1080 are crops of the middle of the sensor; 1280 x 720 is the full width with top and bottom cut;
+    1600 x 1200, 2048 x 1536 and 2592 x 1944 are the whole sensor. 1600 x 1200 is the smallest full view (about
+    170 KB a frame, 15 a second over Wi-Fi).
+  - `scripts/bring-up/cam_stream.py` serves it as MJPEG on the board's own address only; an SSH tunnel brings it to
+    a PC, where trainnr's camera capture (`start_capture`, source `camera`) shows it live in the Studio and saves it
+    as footage (`nano-head-camera-2026-12-13@aad2466c83ad`, the first).
 - **`Serial` in a sketch is the Bridge's monitor**, not a UART. A library that prints through `Serial` before
   `Bridge.begin()` never returns, and the sketch's functions never appear on the Linux side ("method ... not
   available"). The IMU library does this when it finds the sensor, so the firmware starts the IMU after the Bridge.

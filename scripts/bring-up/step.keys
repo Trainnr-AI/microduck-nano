@@ -1,0 +1,37 @@
+# Stepping in place, open loop, for duckd bench-set --keys (2026-12-04, on the 6 V UBEC). Not a walk: nothing
+# balances it. The hips' roll rocks the robot onto one foot (both rolls the same value: negative moves the body over
+# the left foot, since + takes the left leg out and - the right leg out), the other leg draws up (knee +12, hip
+# pitch and ankle +6, the foot kept flat), sets down, and the robot rocks over to the other side. Try it held in the
+# air first. Four steps a side, 2.8 s a pair, then back in the stance and held.
+3.0  left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+4.0  left_hip_roll=0 right_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+# step 1: over the left foot, the right foot up and down; over the right foot, the left up and down
+4.6  left_hip_roll=-5 right_hip_roll=-5 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+5.0  right_hip_pitch=-11 right_knee=-32 right_ankle=-18
+5.4  left_hip_roll=-5 right_hip_roll=-5 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 left_hip_pitch=5 left_knee=20 left_ankle=12
+6.0  left_hip_roll=5 right_hip_roll=5 left_hip_pitch=5 left_knee=20 left_ankle=12
+6.4  left_hip_pitch=11 left_knee=32 left_ankle=18
+6.8  left_hip_roll=5 right_hip_roll=5 left_hip_pitch=5 left_knee=20 left_ankle=12
+# step 2: over the left foot, the right foot up and down; over the right foot, the left up and down
+7.4  left_hip_roll=-5 right_hip_roll=-5 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+7.8  right_hip_pitch=-11 right_knee=-32 right_ankle=-18
+8.2  left_hip_roll=-5 right_hip_roll=-5 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 left_hip_pitch=5 left_knee=20 left_ankle=12
+8.8  left_hip_roll=5 right_hip_roll=5 left_hip_pitch=5 left_knee=20 left_ankle=12
+9.2  left_hip_pitch=11 left_knee=32 left_ankle=18
+9.6  left_hip_roll=5 right_hip_roll=5 left_hip_pitch=5 left_knee=20 left_ankle=12
+# step 3: over the left foot, the right foot up and down; over the right foot, the left up and down
+10.2  left_hip_roll=-5 right_hip_roll=-5 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+10.6  right_hip_pitch=-11 right_knee=-32 right_ankle=-18
+11.0  left_hip_roll=-5 right_hip_roll=-5 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 left_hip_pitch=5 left_knee=20 left_ankle=12
+11.6  left_hip_roll=5 right_hip_roll=5 left_hip_pitch=5 left_knee=20 left_ankle=12
+12.0  left_hip_pitch=11 left_knee=32 left_ankle=18
+12.4  left_hip_roll=5 right_hip_roll=5 left_hip_pitch=5 left_knee=20 left_ankle=12
+# step 4: over the left foot, the right foot up and down; over the right foot, the left up and down
+13.0  left_hip_roll=-5 right_hip_roll=-5 right_hip_pitch=-5 right_knee=-20 right_ankle=-12
+13.4  right_hip_pitch=-11 right_knee=-32 right_ankle=-18
+13.8  left_hip_roll=-5 right_hip_roll=-5 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 left_hip_pitch=5 left_knee=20 left_ankle=12
+14.4  left_hip_roll=5 right_hip_roll=5 left_hip_pitch=5 left_knee=20 left_ankle=12
+14.8  left_hip_pitch=11 left_knee=32 left_ankle=18
+15.2  left_hip_roll=5 right_hip_roll=5 left_hip_pitch=5 left_knee=20 left_ankle=12
+# Back to the middle and the stance.
+16.0  left_hip_roll=0 right_hip_roll=0

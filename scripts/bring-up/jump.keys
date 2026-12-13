@@ -1,0 +1,13 @@
+# A jump try, second (2026-12-04, 6 V UBEC). ON THE DESK, a hand behind it. The first try (end of dance.keys)
+# pushed the robot forward as well as up and it fell on its front. Here the stretch also leans the trunk back
+# (hip pitch 6 deg further back than the squat family's, both legs mirrored), to aim the push slightly back.
+# Stand up, crouch slowly to knee +28, hold, stretch as fast as the firmware allows to knee -15 round the
+# stance, hold tall, back to the stance.
+3.00 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+4.00 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+5.00 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=19 left_knee=48 left_ankle=26 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-19 right_knee=-48 right_ankle=-26 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+5.40 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=19 left_knee=48 left_ankle=26 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-19 right_knee=-48 right_ankle=-26 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+5.55 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=-8.5 left_knee=5 left_ankle=4.5 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=8.5 right_knee=-5 right_ankle=-4.5 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=30
+6.05 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=-8.5 left_knee=5 left_ankle=4.5 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=8.5 right_knee=-5 right_ankle=-4.5 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+6.85 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+7.85 left_hip_yaw=0 left_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_roll=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2

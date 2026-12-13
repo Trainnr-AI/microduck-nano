@@ -1,0 +1,12 @@
+# Which way does the rock go? (2026-12-04) Stand; both hip rolls -9 (the walk's 'over the left foot') over 1.5 s,
+# held 3 s; back; both +9, held 3 s; back. Watch which way the body goes and which foot unloads or tips onto its edge.
+3.0 left_hip_roll=0 right_hip_roll=0 left_hip_yaw=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_yaw=0 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0 beak=2
+4.0 left_hip_roll=0 right_hip_roll=0
+5.5 left_hip_roll=-9 right_hip_roll=-9
+8.5 left_hip_roll=-9 right_hip_roll=-9
+10.0 left_hip_roll=0 right_hip_roll=0
+11.0 left_hip_roll=0 right_hip_roll=0
+12.5 left_hip_roll=9 right_hip_roll=9
+15.5 left_hip_roll=9 right_hip_roll=9
+17.0 left_hip_roll=0 right_hip_roll=0
+18.0 left_hip_roll=0 right_hip_roll=0

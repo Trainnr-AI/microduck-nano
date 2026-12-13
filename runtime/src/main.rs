@@ -58,7 +58,7 @@ usage:
       look straight ahead of the body. Not tried on a robot: none walks yet.
       With --record, every tick's measured joints, sent targets and IMU go into an MCAP file (ROS 2 messages) that
       trainnr's ingest_recording reads.
-  duckd bench-set --joints NAME,NAME,... --supervised [--excite steps|zero [--to NAME=DEG,...] [--group N]] [--hold NAME,...] [--period S] [--amplitude 10] [--seconds 10]
+  duckd bench-set --joints NAME,NAME,... --supervised [--excite steps|zero [--to NAME=DEG,...] [--group N]] [--hold NAME,...] [--keys FILE] [--period S] [--amplitude 10] [--seconds 10]
                   [--hz 25] [--record FILE.mcap] [--socket PATH]
       MOVES SEVERAL SERVOS TOGETHER, each a little around where it is (+- amplitude degrees: a sine every
       --period seconds, 2 if not given, faded in and out). Needs what `duckd bench` needs, for every joint named.
@@ -72,6 +72,8 @@ usage:
       switched off, and whatever they were holding up comes down. A hand under the robot before the time runs out.
       --to NAME=DEG,... sends the joints it names to those angles instead of zero. --group N moves N at a time,
       in the order --joints names them, one group every --period seconds: less asked of the supply at once.
+      --keys FILE plays an animation: each line `SECONDS NAME=DEG ...`, the joints eased from pose to pose, each
+      joint from where it starts to its first key, then holding its last until --seconds is up.
       --hold NAME,... (with a sine or steps) keeps the joints it names still where they start, armed, while the
       others swing: the head's yaw only turns with its roll level, so the roll is held.
   duckd listen --device DEVICE [--seconds 10]
@@ -149,6 +151,8 @@ struct Args {
     group: Option<usize>,
     /// `bench-set --hold`: joints of the set held still where they start while the others swing.
     hold: Option<String>,
+    /// `bench-set --keys FILE`: an animation, poses at given times.
+    keys: Option<String>,
     amplitude_deg: f64,
     supervised: bool,
     /// `duckd say`'s text.
@@ -189,7 +193,7 @@ fn parse(mut argv: impl Iterator<Item = String>) -> Result<Args, String> {
         other => return Err(format!("unknown command {other}")),
     };
     let mut args = Args { command, socket: ROUTER_SOCKET.into(), robot: None, hz: None, seconds: 10.0, count: 200,
-        exchange: Exchange::State, policy: None, record: None, joint: None, excite: CHIRP, period_s: None, to: None, group: None, hold: None,
+        exchange: Exchange::State, policy: None, record: None, joint: None, excite: CHIRP, period_s: None, to: None, group: None, hold: None, keys: None,
         amplitude_deg: 10.0, supervised: false, text: None, walk: None, microphone: None, camera: see::AUTO.into(),
         colour: None, chase: None, ball_mm: None, fov_deg: 60.0, at_mm: None };
     while let Some(flag) = argv.next() {
@@ -252,6 +256,7 @@ fn parse(mut argv: impl Iterator<Item = String>) -> Result<Args, String> {
             "--to" => args.to = Some(value),
             "--group" => args.group = Some(number(&flag, value)?),
             "--hold" => args.hold = Some(value),
+            "--keys" => args.keys = Some(value),
             other => return Err(format!("unknown option {other}")),
         }
     }
@@ -829,6 +834,17 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
     if to_zero && still != 0 {
         return Err("--hold goes with a sine or steps; with --excite zero name each joint's angle in --to".into());
     }
+    // An animation: per joint, the times (s) and angles (rad) it passes through, eased between them.
+    let keyed: Option<Vec<Vec<(f64, f64)>>> = match &args.keys {
+        None => None,
+        Some(path) => {
+            if to_zero || still != 0 || args.to.is_some() {
+                return Err("--keys plays an animation on its own: not with --excite zero, --to or --hold".into());
+            }
+            let text = std::fs::read_to_string(path).map_err(|e| format!("--keys {path}: {e}"))?;
+            Some(parse_keys(&text, mask, &find)?)
+        }
+    };
     let group = args.group.unwrap_or(order.len()).max(1);
     // Which group a joint moves in: the first --group joints named, then the next, and so on.
     let turn = |j: usize| order.iter().position(|o| *o == j).map_or(0, |at| at / group);
@@ -886,7 +902,9 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
             .enumerate()
             .map(|(j, s)| s.position.filter(|_| in_set(j)))
             .collect();
-        if to_zero {
+        if let Some(path) = &args.keys {
+            println!("{} servos armed; playing {path} for {} s at {hz} Hz", first.armed(), args.seconds);
+        } else if to_zero {
             println!(
                 "{} servos armed and held; {group} at a time to {}, {cycle_s} s a group, then held until {} s, at {hz} Hz",
                 first.armed(),
@@ -943,7 +961,9 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
                 .zip(&goal)
                 .map(|((j, s), goal)| {
                     s.map(|s| {
-                        if to_zero {
+                        if let Some(keys) = keyed.as_ref().and_then(|k| k.get(j)).filter(|k| !k.is_empty()) {
+                            key_at(keys, s, t)
+                        } else if to_zero {
                             goal + (s - goal) * left(j)
                         } else if still & (1 << j) != 0 {
                             s
@@ -1049,6 +1069,66 @@ fn bench_set_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
     Ok(())
 }
 
+/// An animation file for `bench-set --keys`: one pose a line, `SECONDS NAME=DEG NAME=DEG ...`, times rising, `#`
+/// starts a comment. A joint keeps the angle of its last key until its next one; before its first key it comes
+/// from wherever it started. Returns per joint its keys, angles in radians.
+fn parse_keys(
+    text: &str,
+    mask: u32,
+    find: &dyn Fn(&str) -> Result<usize, String>,
+) -> Result<Vec<Vec<(f64, f64)>>, String> {
+    let mut keys = vec![Vec::new(); JOINT_NAMES.len()];
+    let mut last_t = f64::NEG_INFINITY;
+    for (n, line) in text.lines().enumerate() {
+        let line = line.split('#').next().unwrap_or("").trim();
+        if line.is_empty() {
+            continue;
+        }
+        let mut words = line.split_whitespace();
+        let t: f64 = words
+            .next()
+            .and_then(|w| w.parse().ok())
+            .filter(|t: &f64| t.is_finite() && *t >= 0.0)
+            .ok_or(format!("keys line {}: starts with a time in seconds", n + 1))?;
+        if t <= last_t {
+            return Err(format!("keys line {}: times must rise", n + 1));
+        }
+        last_t = t;
+        for pair in words {
+            let (name, deg) = pair
+                .split_once('=')
+                .ok_or(format!("keys line {}: `{pair}` is not NAME=DEG", n + 1))?;
+            let joint = find(name)?;
+            if mask & (1 << joint) == 0 {
+                return Err(format!("keys line {}: `{name}` is not in --joints", n + 1));
+            }
+            let deg: f64 = deg
+                .parse()
+                .ok()
+                .filter(|d: &f64| d.is_finite() && d.abs() <= 180.0)
+                .ok_or(format!("keys line {}: `{deg}` is not an angle in degrees", n + 1))?;
+            if let Some(k) = keys.get_mut(joint) {
+                k.push((t, deg.to_radians()));
+            }
+        }
+    }
+    Ok(keys)
+}
+
+/// Where a joint is at time `t` of its animation: eased (smoothstep) from key to key, from `start` before its first.
+fn key_at(keys: &[(f64, f64)], start: f64, t: f64) -> f64 {
+    let mut from = (0.0, start);
+    for &(kt, ka) in keys {
+        if t < kt {
+            let span = kt - from.0;
+            let x = if span > 0.0 { ((t - from.0) / span).clamp(0.0, 1.0) } else { 1.0 };
+            return from.1 + (ka - from.1) * x * x * (3.0 - 2.0 * x);
+        }
+        from = (kt, ka);
+    }
+    from.1
+}
+
 /// `duckd centre`: one servo taken to its zero and switched off, for fitting a horn.
 fn centre_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
     let name = args.joint.as_deref().ok_or("centre needs --joint NAME")?;
@@ -1147,4 +1227,39 @@ fn bench_command(args: &Args, bridge: &mut Bridge<UnixStream>) -> Res {
         println!("recorded {} targets and {reads} servo reads to {path}", run.samples.len());
     }
     Ok(())
+}
+
+#[cfg(test)]
+#[allow(clippy::expect_used)]
+mod tests {
+    use super::{key_at, parse_keys, JOINT_NAMES};
+
+    fn find(name: &str) -> Result<usize, String> {
+        JOINT_NAMES.iter().position(|n| *n == name).ok_or_else(|| format!("no joint `{name}`"))
+    }
+
+    #[test]
+    fn an_animation_eases_from_where_a_joint_starts_through_its_keys_and_holds_the_last() {
+        let keys = [(1.0, 10.0), (3.0, 30.0)];
+        assert!((key_at(&keys, 0.0, 0.0) - 0.0).abs() < 1e-12, "it starts where the joint is");
+        assert!((key_at(&keys, 0.0, 0.5) - 5.0).abs() < 1e-12, "half way to the first key at half its time");
+        assert!((key_at(&keys, 0.0, 1.0) - 10.0).abs() < 1e-12);
+        assert!((key_at(&keys, 0.0, 2.0) - 20.0).abs() < 1e-12);
+        assert!((key_at(&keys, 0.0, 9.0) - 30.0).abs() < 1e-12, "the last key is held");
+    }
+
+    #[test]
+    fn an_animation_file_is_read_per_joint_and_refuses_what_it_cannot_play() {
+        let (knee, beak) = (find("left_knee").expect("knee"), find("beak").expect("beak"));
+        let mask = (1 << knee) | (1 << beak);
+        let keys = parse_keys("# a nod\n0.5 left_knee=20\n1.0 left_knee=30 beak=10\n", mask, &find).expect("keys");
+        let knee_keys = keys.get(knee).expect("knee keys");
+        assert_eq!(knee_keys.len(), 2);
+        assert!(knee_keys.get(1).is_some_and(|k| (k.1 - 30f64.to_radians()).abs() < 1e-12));
+        assert_eq!(keys.get(beak).map(Vec::len), Some(1));
+        assert!(parse_keys("1 left_knee=20\n0.5 left_knee=10\n", mask, &find).is_err(), "times go backwards");
+        assert!(parse_keys("1 neck_pitch=20\n", mask, &find).is_err(), "a joint not in the set");
+        assert!(parse_keys("1 left_knee=twenty\n", mask, &find).is_err());
+        assert!(parse_keys("left_knee=20\n", mask, &find).is_err(), "no time");
+    }
 }
