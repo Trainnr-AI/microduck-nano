@@ -406,3 +406,12 @@ its servo read while the builder held both legs straight. The repository's `robo
   current resets it. Most likely the battery (850 mAh, on for most of the day's tests); not measured, as nothing on
   the robot reads VIN. Charged before the next walk; if a full pack still resets, look at the VIN and GND jumpers and
   the splices. A low-battery reading (VIN to an ADC through a divider) is worth adding: the pack has no cut-off.
+- 2026-12-04, later, on the charged battery: still resets, so not the battery. The power-on stand reset the board
+  as it armed the legs; so did a 6 s soft stand from a pose already near the stance (`softstand.keys`), which draws
+  little. One servo held still (left hip yaw) did not reset it, but after 9 ticks an exchange with the firmware
+  failed and the firmware switched the servo off, and the router logged a burst of `decoding packet: invalid packet,
+  expected array` at that moment: the link between the Linux side and the microcontroller is corrupted while the
+  servos take current, and with more current the whole board resets. Suspected: the servos' ground return is open
+  or loose (UBEC IN black at the ground splice, or UBEC OUT black in the adapter's terminal), so their current comes
+  back through the UART adapter's thin ground wire and the board. The resets began after the jump fall. Not yet
+  checked. The beak servo no longer answered on the bus (its cable, probably knocked loose in a fall).
