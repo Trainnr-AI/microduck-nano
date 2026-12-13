@@ -1,0 +1,5 @@
+# Soft stand from wherever the robot is: duckd starts each joint from the angle it reads, and eases to the stance
+# over 6 s (slow, so the servos draw little at once); then holds. The beak is left out (it did not answer when this
+# was written, 2026-12-04). Run with the other fourteen joints in --joints and --seconds 11.
+6.00 left_hip_yaw=0 right_hip_yaw=0 left_hip_roll=0 right_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0
+10.00 left_hip_yaw=0 right_hip_yaw=0 left_hip_roll=0 right_hip_roll=0 left_hip_pitch=5 left_knee=20 left_ankle=12 right_hip_pitch=-5 right_knee=-20 right_ankle=-12 neck_pitch=-15 head_pitch=15 head_yaw=0 head_roll=0
